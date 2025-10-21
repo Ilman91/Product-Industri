@@ -1,8 +1,10 @@
 <?php
 
+
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\BiodataController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\PenggunaController;
 use App\Models\Siswa;
 use App\Models\Biodata;
 use Illuminate\Support\Facades\Route;
@@ -122,7 +124,7 @@ Route::get('halaman3', function () {
     return view('tampil3', ['makanan' => $makanan], compact('makanan'));
 });
 
-Route::get('post', [PostsController::class, 'tampil']);
+// Route::get('post', [PostsController::class, 'tampil']);
 
 Route::get('siswa', function () {
     $siswa = Siswa::all();
@@ -177,4 +179,19 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-Route::get('/product', [ProductController::class, 'index'])->name('product');
+Route::get('/products', [ProductController::class, 'index']);
+Route::get('/product/add', [ProductController::class, 'store']);
+Route::get('/product/update', [ProductController::class, 'update']);
+Route::get('/product/delete', [ProductController::class, 'destroy']);
+
+//Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+//Route::post('/products', [ProductController::class, 'store'])->name('products.store');
+//Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
+//Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+
+Route::resource('post', PostsController::class);
+Route::resource('biodata', BiodataController::class);
+Route::resource('pengguna', PenggunaController::class);
+
+Route::get('/one-to-one', [App\Http\Controllers\RelasiController::class, 'oneToOne']);
+Route::get('/one-to-many', [App\Http\Controllers\RelasiController::class, 'oneToMany']);

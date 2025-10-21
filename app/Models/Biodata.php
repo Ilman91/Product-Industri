@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Biodata extends Model
 {
     use HasFactory;
-    protected $fillable = ['id', 'nama', 'jenis_kelamin', 'tanggal_lahir', 'tempat_lahir', 'agama', 'alamat', 'telepon', 'email'];
+    protected $fillable = ['id', 'nama', 'jenis_kelamin', 'tanggal_lahir', 'tempat_lahir', 'agama', 'alamat', 'telepon', 'email', 'cover'];
     public $timestamps = true;
 }

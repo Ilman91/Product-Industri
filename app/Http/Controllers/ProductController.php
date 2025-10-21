@@ -13,14 +13,7 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::all();
-        return response()->json(
-            [
-                'status' => 200,
-                'success' => true,
-                'message' => 'Products berhasil ditampilkan',
-                'data' => $products,
-            ]
-        );
+        return view('halaman-product', compact('products'));
     }
 
     /**
@@ -36,7 +29,20 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $products = new Product();
+        $products->name = "Makanan";
+        $products->description = "Wnak";
+        $products->price = 1000;
+        $products->stock = 10;
+        $products->save();
+        return $products;
+
+        // return response()->json([
+        //     'status' => 201,
+        //     'success' => true,
+        //     'message' => 'Produk berhasil ditambahkan',
+        //     'data' => $products
+        // ]);
     }
 
     /**
@@ -60,7 +66,14 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        //
+        $products = Product::find(15);
+        $products->id = 13;
+        $products->name = "Berubah";
+        $products->description = "Berubah";
+        $products->price = 1;
+        $products->stock = 1;
+        $products->save();
+        return $products;
     }
 
     /**
@@ -68,6 +81,30 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        $products = Product::find(13);
+        $products->delete();
+        return $products;
     }
 }
+//return response()->json(
+            //[
+                //'status' => 200,
+                //'success' => true,
+                //'message' => 'Products berhasil ditampilkan',
+                //'data' => $products,
+            //]
+        //);
+
+        // "<h1>Product List</h1>
+        //         <table border='1' cellpadding='10' cellspacing='0'>
+        //             <tr>
+        //                 <th>Nomor</th>
+        //                 <th>Name</th>
+        //                 <th>Description</th>
+        //                 <th>Price</th>
+        //                 <th>Stock</th>
+        //             </tr>
+        //             <tr>
+        //                 <td>{{ $product->id }}</td>
+        //             </tr>
+        //             </table>";
