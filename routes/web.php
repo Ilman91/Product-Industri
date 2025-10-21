@@ -5,6 +5,8 @@ use App\Http\Controllers\PostsController;
 use App\Http\Controllers\BiodataController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PenggunaController;
+use App\Http\Controllers\RelasiController;
+use App\Models\Hobi;
 use App\Models\Siswa;
 use App\Models\Biodata;
 use Illuminate\Support\Facades\Route;
@@ -193,5 +195,30 @@ Route::resource('post', PostsController::class);
 Route::resource('biodata', BiodataController::class);
 Route::resource('pengguna', PenggunaController::class);
 
+//
 Route::get('/one-to-one', [App\Http\Controllers\RelasiController::class, 'oneToOne']);
+use App\Models\Wali;
+
+Route::get('/wali-ke-mahasiswa', function () {
+    $wali = Wali::with('mahasiswa')->first();
+    return "{$wali->nama} adalah wali dari {$wali->mahasiswa->nama}";
+});
+
+//
 Route::get('/one-to-many', [App\Http\Controllers\RelasiController::class, 'oneToMany']);
+use App\Models\Mahasiswa;
+
+Route::get('/mahasiswa-ke-dosen', function () {
+    $mhs = Mahasiswa::where('nim', 'M001')->first();
+    return "{$mhs->nama} dibimbing oleh {$mhs->dosen->nama}";
+});
+
+//
+Route::get('/many-to-many', [RelasiController::class, 'manyToMany']);
+Route::get('/hobi/bola', function () {
+    $hobi = Hobi::where('nama_hobi', 'Bermain Bola')->first();
+    foreach ($hobi->mahasiswas as $mhs) {
+        echo $mhs->nama . '<br>';
+    }
+});
+Route::get('eloquent', [RelasiController::class, 'eloquent']);
