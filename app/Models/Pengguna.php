@@ -10,4 +10,9 @@ class Pengguna extends Model
     use HasFactory;
     protected $fillable = ['id','name'];
     public $timestamps = true;
+
+    public function telepon()
+    {
+        return $this->hasOne(Telepon::class);
+    }
 }

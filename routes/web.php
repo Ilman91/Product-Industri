@@ -6,6 +6,8 @@ use App\Http\Controllers\BiodataController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\RelasiController;
+use App\Http\Controllers\KelasController;
+use App\Http\Controllers\MuridController;
 use App\Models\Hobi;
 use App\Models\Siswa;
 use App\Models\Biodata;
@@ -194,6 +196,7 @@ Route::get('/product/delete', [ProductController::class, 'destroy']);
 Route::resource('post', PostsController::class);
 Route::resource('biodata', BiodataController::class);
 Route::resource('pengguna', PenggunaController::class);
+Route::resource('telepon', App\Http\Controllers\TeleponController::class);
 
 //
 Route::get('/one-to-one', [App\Http\Controllers\RelasiController::class, 'oneToOne']);
@@ -222,3 +225,15 @@ Route::get('/hobi/bola', function () {
     }
 });
 Route::get('eloquent', [RelasiController::class, 'eloquent']);
+
+Route::resource('kelas', KelasController::class);
+Route::resource('murid', MuridController::class);
+
+
+use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\BarangController;
+use App\Http\Controllers\PembeliController;
+
+Route::resource('barang', BarangController::class);
+Route::resource('pembeli', PembeliController::class);
+Route::resource('transaksi', TransaksiController::class);

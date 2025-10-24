@@ -5,7 +5,7 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header">Data Post</div>
+                <div class="card-header">Data Pengguna</div>
 
                 <div class="card-body">
                     @if (session('success'))
@@ -32,7 +32,7 @@
                                 <td>{{ $no++ }}</td>
                                 <td>{{ $data->name }}</td>
                                 <td class="d-flex">
-                                    <a href="{{ route('pengguna.show', $data->id) }}" class="btn btn-info ms-1">Show</a>
+                                    <a href="{{ route('pengguna.show', $data->id) }}" class="btn btn-success ms-1">Show</a>
                                     <a href="{{ route('pengguna.edit', $data->id) }}" class="btn btn-warning ms-1">Edit</a>
                                     <form action="{{ route('pengguna.destroy', $data->id) }}" method="POST" class="d-inline ms-1">
                                         @csrf
